@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: photoflow
+    env: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn photoalbum.wsgi:application
+    envVars:
+      - key: DJANGO_ENV
+        value: production
+      - key: DEBUG
+        value: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: photoflow.onrender.com
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://photoflow.onrender.com
